@@ -108,21 +108,37 @@ if (want('more')) {
 // real Hub.
 if (want('hub')) {
   const DEMO = 'https://cian-clinic-demo.vercel.app';
-  // Put the first element with this text `offset` px below the top of the window.
+  // The demo's "Try this" cards are closed with their own button, so the
+  // pictures show the product, not the demo's tips. Closing one is remembered
+  // in that browser, and the next page may have its own.
+  const closeHints = async (page) => {
+    const close = page.locator('.demo-hint-close');
+    while (await close.first().isVisible().catch(() => false)) {
+      await close.first().click();
+      await page.waitForTimeout(300);
+    }
+  };
+  // Put the first visible element in the page with this text `offset` px
+  // below the dashboard's top bar (which stays put), or the top of the window.
   const bring = async (page, text, offset) => {
-    const box = await page.getByText(text).first().boundingBox();
-    await page.evaluate((y) => window.scrollTo(0, Math.max(0, y)), box.y + (await page.evaluate(() => window.scrollY)) - offset);
+    await closeHints(page);
+    const box = await page.locator('main').getByText(text).first().boundingBox();
+    const bar = await page.evaluate(() => document.querySelector('.hq-topbar')?.getBoundingClientRect().bottom ?? 0);
+    await page.evaluate((y) => window.scrollTo(0, Math.max(0, y)), box.y + (await page.evaluate(() => window.scrollY)) - offset - Math.max(0, bar));
     await page.waitForTimeout(400);
   };
   const chooseTime = async (page, path) => {
     await page.goto(DEMO + path, { waitUntil: 'networkidle' });
-    await page.getByText('New patient').first().click();
+    await closeHints(page);
+    // The treatment menu: Physiotherapy, then New Patient, then the assessment.
+    const main = page.locator('main');
+    await main.getByText('Physiotherapy', { exact: true }).click();
     await page.waitForTimeout(600);
-    await page.getByText('Physiotherapy').first().click();
+    await main.getByText('New Patient', { exact: true }).click();
     await page.waitForTimeout(800);
-    await page.getByText('Physiotherapy - New Patient').first().click();
+    await main.getByText(/^Physiotherapy assessment/).first().click();
     await page.waitForTimeout(1200);
-    await page.getByText('Sarah Byrne').first().click();
+    await main.getByText('Sarah Byrne').first().click();
     await page.waitForTimeout(1800);
     await page.getByRole('button', { name: /\d{1,2}:\d{2}(am|pm)/ }).first().click();
     await page.waitForTimeout(400);
@@ -133,7 +149,9 @@ if (want('hub')) {
   // readable on a small screen instead of a shrunken desktop.
   for (const [suffix, size] of [['', [1200, 750, 2]], ['-mobile', [390, 520, 3]]].filter(([suffix]) => suffix || !mobileOnly)) {
     const phone = suffix !== '';
-    const fresh = async () => {
+    // `role`: who the dashboard is signed in as, with the demo's own "Viewing
+    // as" switch (a session cookie): owner, admin (reception) or therapist.
+    const fresh = async (role = 'owner') => {
       const context = await browser.newContext({
         viewport: { width: size[0], height: size[1] },
         deviceScaleFactor: size[2],
@@ -141,10 +159,15 @@ if (want('hub')) {
         hasTouch: phone,
         colorScheme: 'light',
         reducedMotion: 'reduce',
+        timezoneId: 'Europe/Dublin',
       });
+      await context.addCookies([{ name: 'northbank-demo-role', value: role, url: DEMO }]);
       return context.newPage();
     };
-    const shot = (page, name) => page.screenshot({ path: `${out}hub-${name}${suffix}.png` });
+    const shot = async (page, name) => {
+      await closeHints(page);
+      await page.screenshot({ path: `${out}hub-${name}${suffix}.png` });
+    };
 
     // The patient's side: step 3 of 5, choosing a time.
     {
@@ -159,7 +182,7 @@ if (want('hub')) {
       const page = await fresh();
       await page.goto(`${DEMO}/dashboard/bookings`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(1200);
-      await bring(page, /^08:00/, phone ? 90 : 120);
+      await bring(page, /^08:00/, 32);
       await shot(page, 'bookings');
     }
     // A phone booking for a made-up caller, at the step where reception sends a pay link.
@@ -174,15 +197,15 @@ if (want('hub')) {
       await page.waitForTimeout(1500);
       await page.getByText('Email them a payment link').first().click();
       await page.waitForTimeout(600);
-      if (phone) await bring(page, 'How will the patient pay?', 90);
+      if (phone) await bring(page, 'How will the patient pay?', 24);
       else await bring(page, 'Review and take payment', 150);
       await shot(page, 'phone');
     }
     // The waitlist at work, using only the demo's own controls: "Look for
     // times now" offers open times to the made-up patients waiting, then one
-    // of them books through the link in their offer email. The demo always
-    // has texts switched off (it sends nothing), so the frame starts at the
-    // waitlist's own figures, below that demo-only notice.
+    // of them books through the link in their offer text (the demo sends
+    // nothing; its inbox shows what would have gone). The frame starts at the
+    // waitlist's own figures.
     {
       const page = await fresh();
       await page.goto(`${DEMO}/dashboard/waitlist`, { waitUntil: 'networkidle' });
@@ -191,9 +214,10 @@ if (want('hub')) {
       await page.waitForTimeout(2000);
       await page.getByRole('button', { name: /^Inbox/ }).click();
       await page.waitForTimeout(1200);
-      const link = await page.locator('a', { hasText: 'Book and pay' }).first().getAttribute('href');
-      await page.goto(DEMO + link, { waitUntil: 'networkidle' });
+      const link = await page.locator('a', { hasText: 'Open the link' }).first().getAttribute('href');
+      await page.goto(new URL(link, DEMO).href, { waitUntil: 'networkidle' });
       await page.waitForTimeout(1200);
+      await closeHints(page);
       const boxes = page.locator('main input[type=checkbox]');
       await boxes.nth(0).check(); // the cancellation policy
       await boxes.nth(1).check(); // the privacy agreement
@@ -204,16 +228,26 @@ if (want('hub')) {
       await page.waitForURL(/booking\/confirmed/);
       await page.goto(`${DEMO}/dashboard/waitlist`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(1500);
-      await bring(page, 'Since this started', phone ? 24 : 104);
+      await bring(page, 'Since this started', 24);
       await shot(page, 'waitlist');
     }
 
-    // The staff home screen (for the case study's hero) and three areas shown from their headings.
-    for (const [name, path, heading] of [['home', '', 'Hello Demo'], ['kpis', '/kpis', 'Clinic KPIs'], ['appointments', '/appointments', 'Appointments'], ['help', '/help', 'Guides']]) {
-      const page = await fresh();
+    // The dashboard's home for two roles (the owner's Overview is the case
+    // study's hero; reception's Front desk is a tour stop), call messages as
+    // reception sees them, and three areas, each shown on a phone from the
+    // first thing in the page.
+    for (const [name, role, path, first] of [
+      ['home', 'owner', '', /^Good (morning|afternoon|evening)/],
+      ['frontdesk', 'admin', '', /^Good (morning|afternoon|evening)/],
+      ['messages', 'admin', '/messages', /^Messages the answering service/],
+      ['kpis', 'owner', '/kpis', null],
+      ['appointments', 'owner', '/appointments', null],
+      ['help', 'owner', '/help', null],
+    ]) {
+      const page = await fresh(role);
       await page.goto(`${DEMO}/dashboard${path}`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(1500);
-      if (phone) await bring(page, heading, 90);
+      if (phone && first) await bring(page, first, 16);
       await shot(page, name);
     }
   }

@@ -90,7 +90,7 @@
       "summary": "I work on reception and the clinic’s social media, and have grown from admin into running its digital side: automating the front desk, replacing the old online booking with pay-at-booking on Cliniko and Stripe, and building a central hub the whole team works from. I work with the owner, reception and the therapists.",
       "brief": "Reception and the clinic’s social media, and grew from admin into running its digital side.",
       "highlights": [
-        "Built a clinic operations platform with AI coding tools (Next.js, Stripe Connect, Cliniko, Twilio): booking, payments, waitlist, KPIs and team tools; 90 API routes, 438 tests; live since October 2026.",
+        "Built a clinic operations platform with AI coding tools (Next.js, Stripe Connect, Cliniko, Twilio): booking, payments, waitlist, KPIs and team tools; 103 API routes, 594 tests; live since October 2026.",
         {
           "text": "Moved payment from the end of the appointment to booking time, taking advance payment from 0% to 14.5% in the first 10 days.",
           "approval": "bodymedMetrics",
