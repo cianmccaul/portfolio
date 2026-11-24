@@ -8,10 +8,10 @@ Generated from `content/resume.json` by `npm run linkedin`. Don’t edit this fi
 Computer Science student at DCU · Built BodyMed Hub, the system BodyMed Healthcare runs on · Open to an internship, Jan–Sep 2028
 ```
 
-## About (1,517 of 2,600 characters)
+## About (1,507 of 2,600 characters)
 
 ```text
-I was born in Dublin in 2006. From 2007 to 2011 we lived in Donegal and Derry, where I went to school and where I still have family. Then came Canada, from 2011 to 2015, and we’ve been in Clontarf since. Starting again somewhere new taught me to adapt quickly, and I still like being thrown into something new.
+I was born in Dublin. From 2007 to 2011 we lived in Donegal and Derry, where I went to school and where I still have family. Then came Canada, from 2011 to 2015, and we’ve been in Dublin since. Starting again somewhere new taught me to adapt quickly, and I still like being thrown into something new.
 
 I was the family’s tech support from early on, and the kid who took consoles apart to see how they worked. Now I build things that make people’s day easier. At BodyMed Healthcare I’ve gone from admin work to building the booking, payments and staff platform the clinic runs on, working with the owner, reception and the therapists. Their feedback changed what I built, and taught me that the people who use a system every day know the job better than I do.
 
@@ -35,11 +35,11 @@ LinkedIn: **Add profile section → Core → Add position**. Where one company h
 ### BodyMed Healthcare
 
 - **Title:** Systems and operations · **Dates:** Aug 2024 – Present
-- **Location:** Clontarf, Dublin
+- **Location:** Dublin
 - **Skills:** Next.js, TypeScript, Stripe Connect, Cliniko API, Twilio
 
 ```text
-• Built a clinic operations platform with AI coding tools (Next.js, Stripe Connect, Cliniko, Twilio): booking, payments, waitlist, KPIs and team tools; 90 API routes, 438 tests; live since October 2026.
+• Built a clinic operations platform with AI coding tools (Next.js, Stripe Connect, Cliniko, Twilio): booking, payments, waitlist, KPIs and team tools; 103 API routes, 594 tests; live since October 2026.
 • [Pending approval: hidden on the site until the owner signs off. Leave it off LinkedIn until then.] Moved payment from the end of the appointment to booking time, taking advance payment from 0% to 14.5% in the first 10 days.
 • Therapists found the first version of the live patient booking site too complicated, so I rebuilt treatment and practitioner selection as simple dropdowns based on their feedback; the dropdown version went live on 12 November 2026. I learned that the people who use a system every day know the job better than I do.
 • Built PulsePay, a separate tool that works out each self-employed therapist’s monthly rent from booking exports and produces a PDF statement for each.
@@ -51,7 +51,7 @@ LinkedIn: **Add profile section → Core → Add position**. Where one company h
 
 - **Title:** Head Coach · **Dates:** Jan 2026 – Present
 - **Title:** Assistant Coach · **Dates:** Nov 2023 – Dec 2025
-- **Location:** Clontarf, Dublin
+- **Location:** Dublin
 
 ```text
 • Coach about 40 children a term across 4 Saturday classes, directing an assistant coach so sessions run smoothly.

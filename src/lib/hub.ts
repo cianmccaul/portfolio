@@ -39,7 +39,8 @@ const schema = z.object({
     groups: z.array(
       z.object({
         name: z.string(),
-        modules: z.array(z.object({ name: z.string(), status: z.enum(['live', 'built']), line: z.string() })),
+        /** live: in daily use; built: switched off for now; next: planned, not built yet. */
+        modules: z.array(z.object({ name: z.string(), status: z.enum(['live', 'built', 'next']), line: z.string() })),
       }),
     ),
   }),
@@ -94,6 +95,11 @@ export const hub = schema.parse(data);
 export const hubProject = project(hub.slug);
 
 const all = hub.modules.groups.flatMap((group) => group.modules);
-export const moduleCount = { all: all.length, live: all.filter((m) => m.status === 'live').length };
+/** `all` is what the Hub does today (live or built); planned modules are counted apart. */
+export const moduleCount = {
+  all: all.filter((m) => m.status !== 'next').length,
+  live: all.filter((m) => m.status === 'live').length,
+  next: all.filter((m) => m.status === 'next').length,
+};
 /** How many scheduled jobs the diagram lists. It has to agree with the headline stat. */
 export const jobCount = hub.architecture.jobs.reduce((n, job) => n + job.what.length, 0);

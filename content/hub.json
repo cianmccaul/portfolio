@@ -4,20 +4,21 @@
   "approvalTodo": "This case study names BodyMed, so it needs the owner’s written approval before it goes live. It contains no revenue figures and no patient data.",
   "stats": [
     {
-      "value": "438",
+      "value": "594",
       "unit": "tests"
     },
     {
-      "value": "90",
+      "value": "103",
       "unit": "API routes"
     },
     {
-      "value": "9",
+      "value": "11",
       "unit": "scheduled jobs"
     }
   ],
   "smallStats": [
-    "39 pages",
+    "44 pages",
+    "571 unit tests and 23 end-to-end scripts",
     "8 architecture decision records"
   ],
   "replaced": {
@@ -40,7 +41,7 @@
         "after": "Therapist shifts"
       },
       {
-        "before": "A Kendlebell PDF and a 7-page document",
+        "before": "A call-answering service’s PDF and a 7-page document",
         "after": "A role-based help centre"
       },
       {
@@ -59,7 +60,7 @@
     }
   },
   "modules": {
-    "lede": "Everything the Hub does, grouped by who it is for. Live means the clinic uses it today.",
+    "lede": "Everything the Hub does, grouped by who it is for. Live means the clinic uses it today; Coming next means it is planned and not built yet.",
     "groups": [
       {
         "name": "Patients",
@@ -103,6 +104,11 @@
             "name": "Appointments",
             "status": "live",
             "line": "Diary holds, and rebook or refund."
+          },
+          {
+            "name": "Call messages",
+            "status": "live",
+            "line": "The call-answering service’s messages in one shared inbox. Add a note, press Done, and the count in the sidebar drops."
           },
           {
             "name": "Machine-clash prevention",
@@ -155,7 +161,12 @@
         "name": "Team",
         "modules": [
           {
-            "name": "Team",
+            "name": "HQ: one dashboard for every role",
+            "status": "live",
+            "line": "Owners, reception and therapists each get their own home, and a sidebar built from what they’re allowed to open."
+          },
+          {
+            "name": "People & access",
             "status": "live",
             "line": "4 roles, passkeys and device approval."
           },
@@ -173,6 +184,11 @@
             "name": "Therapist shifts",
             "status": "live",
             "line": "Fortnightly schedules."
+          },
+          {
+            "name": "Team",
+            "status": "next",
+            "line": "Who’s in today, each person’s tasks and hours, and time off, on one page."
           }
         ]
       },
@@ -188,6 +204,11 @@
             "name": "Therapist stats",
             "status": "live",
             "line": "The month so far, for each therapist."
+          },
+          {
+            "name": "Marketing",
+            "status": "next",
+            "line": "Where new patients come from, website visits and bookings, reviews and newsletters, on one page."
           }
         ]
       }
@@ -195,13 +216,19 @@
   },
   "tour": {
     "lede": "The public demo is the production interface running as a fictional clinic, Northbank Physio, with a pretend back end in the browser. Every name and figure in these screenshots is made up.",
-    "note": "The demo still shows the earlier, card-based treatment picker. The live site has used dropdowns since 12 November 2026.",
+    "note": "The demo signs you in as the owner. Switch to reception or a therapist with “Viewing as” in its dark bar: the sidebar, the home page and what the pretend server allows all change with the role.",
     "stops": [
       {
         "image": "hub-booking.png",
         "title": "Booking, on the patient’s side",
         "caption": "Five steps: treatment, practitioner, time, details, payment. The time is re-checked against the diary and held while they pay.",
-        "alt": "The demo’s booking page at step 3 of 5, Choose a time, with a week of days, the free times that morning and a summary of the booking so far."
+        "alt": "The demo’s booking page at step 3 of 5, Choose a time, with a week of days, the free times that day and a summary of the booking so far."
+      },
+      {
+        "image": "hub-frontdesk.png",
+        "title": "Front desk, reception’s home",
+        "caption": "Each role gets its own home. Reception’s shows what needs doing now and quick links, with no KPIs or money totals, and the sidebar holds only the pages reception may open.",
+        "alt": "The demo’s Front desk page, signed in as reception: Needs you, with counts of open call messages, patients on the waitlist and bookings not invoiced yet, beside quick links, and a sidebar without the owners’ pages."
       },
       {
         "image": "hub-bookings.png",
@@ -214,6 +241,12 @@
         "title": "Phone booking and a pay link",
         "caption": "Reception takes the caller through the same five steps, then takes their card on the call or emails a pay link. The time is held for 2 hours.",
         "alt": "The demo’s phone booking page at step 5 of 5, Review and take payment, with Email them a payment link selected and a button to email the €80.00 payment link."
+      },
+      {
+        "image": "hub-messages.png",
+        "title": "Call messages",
+        "caption": "When the clinic can’t answer, a call-answering service takes a message and emails it in. The front desk shares one list: add a note, press Done, and the count in the sidebar drops.",
+        "alt": "The demo’s Call messages page: Open and Done tabs, and a made-up caller’s message asking to move an appointment, with a note box and a Done button. The sidebar shows 6 beside Call messages."
       },
       {
         "image": "hub-waitlist.png",
@@ -295,7 +328,8 @@
       {
         "when": "Every 15 min",
         "what": [
-          "Vouchers"
+          "Vouchers",
+          "Machine clashes"
         ]
       },
       {
@@ -320,6 +354,12 @@
         "when": "22:30",
         "what": [
           "Summary"
+        ]
+      },
+      {
+        "when": "1st and 29th",
+        "what": [
+          "Rent statements"
         ]
       }
     ]
@@ -385,11 +425,15 @@
       {
         "date": "2026-11-12",
         "label": "Dropdown menu live"
+      },
+      {
+        "date": "2026-11-17",
+        "label": "HQ. One dashboard for every role. Owners, reception and therapists each get their own home and a sidebar built from what they’re allowed to open."
       }
     ]
   },
   "dives": {
-    "lede": "Four problems where the obvious answer was wrong, or not available.",
+    "lede": "Five problems where the obvious answer was wrong, or not available.",
     "items": [
       {
         "id": "paying-therapists",
@@ -501,6 +545,13 @@
         "problem": "Staff can refund patients, so sign-in has to be strong. But not every laptop in the clinic has Face ID.",
         "chose": "Passkeys, plus approved computers for a laptop with no Face ID. A new browser waits for an approver, so access to someone’s inbox alone can’t move money.",
         "tradeoff": "A new computer can’t be used until someone approves it."
+      },
+      {
+        "id": "sidebar-permissions",
+        "title": "One sidebar, built from permissions",
+        "problem": "Owners, reception and therapists need different pages. A sidebar written by hand for each role drifts: a link turns up for a page that then refuses, or a page someone needs has no link.",
+        "chose": "The sidebar is generated from each person’s permissions, so nobody sees a link they can’t use. Hiding a link is never the security: every page and every route checks the permission again on the server. A unit test fails if a sidebar link and its page’s permission ever disagree, and an end-to-end script signs in as every role at phone and desktop sizes.",
+        "tradeoff": "Each page names its permission twice, once for the sidebar and once for the page’s own check, and the test is what keeps the two in step."
       }
     ]
   },
@@ -532,8 +583,8 @@
   "reflectionTodo": "Confirm how the therapists found the dropdown version after it went live on 12 November 2026, and add it here.",
   "hero": {
     "image": "hub-home.png",
-    "alt": "The Hub’s home screen in the public demo, signed in as the owner of a fictional clinic: a list of areas starting with Appointments, Online bookings, Waitlist and Machine clashes.",
-    "caption": "The Hub in the public demo. The clinic and everyone in it are made up.",
+    "alt": "The Hub’s Overview in the public demo, signed in as the owner of a fictional clinic: a sidebar grouped into Today, Payments, Performance and Team, and last week’s figures, each against the clinic’s usual range.",
+    "caption": "The Hub in the public demo, signed in as the owner. The clinic and everyone in it are made up.",
     "video": "/media/hub-walkthrough",
     "videoLabel": "A silent walkthrough of the demo: the Hub’s home screen, online bookings, the waitlist, the KPI dashboard and a patient booking."
   }

@@ -3,10 +3,11 @@
  * The module map: everything the Hub does, grouped by who it is for. Each
  * group is a row with its name in the left rail and its modules as tiles.
  * A badge says whether the clinic uses the module today (Live) or it is
- * built and waiting to be switched on (Built).
+ * built and waiting to be switched on (Built), or planned and not built yet
+ * (Coming next).
  *
  * Each group is a <details>. On a phone that is what it looks like: the first
- * group open, the others closed with their count, so 21 rows aren't three
+ * group open, the others closed with their count, so 25 rows aren't three
  * screens. From 640 px every group's content is shown whatever its state
  * (::details-content), so the desktop map is unchanged and needs no script.
  */
@@ -15,13 +16,14 @@ import { hub, moduleCount } from '../../lib/hub';
 
 const { groups } = hub.modules;
 const built = moduleCount.all - moduleCount.live;
-const label = { live: 'Live', built: 'Built' } as const;
+const label = { live: 'Live', built: 'Built', next: 'Coming next' } as const;
 ---
 
 <p class="legend">
   <span class="count">{moduleCount.all} modules</span>
   <span><span class="badge live">Live</span> {moduleCount.live} in daily use</span>
   <span><span class="badge built">Built</span> {built} switched off for now</span>
+  {moduleCount.next > 0 && <span><span class="badge next">Coming next</span> {moduleCount.next} planned</span>}
 </p>
 
 <div class="map">
@@ -83,7 +85,8 @@ const label = { live: 'Live', built: 'Built' } as const;
     background-color: var(--color-ok-soft);
     color: var(--color-ok);
   }
-  .badge.built {
+  .badge.built,
+  .badge.next {
     box-shadow: inset 0 0 0 1px var(--color-line-strong);
     color: var(--color-muted);
   }
@@ -179,7 +182,7 @@ const label = { live: 'Live', built: 'Built' } as const;
     font-size: var(--text-small);
     line-height: var(--text-small--line-height);
   }
-  /* On a phone the tiles become rows on hairlines: 21 cards in one column
+  /* On a phone the tiles become rows on hairlines: 25 cards in one column
      would be most of three screens. */
   @media (max-width: 559px) {
     ul {
