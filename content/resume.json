@@ -90,7 +90,8 @@
       "summary": "I work on reception and the clinic’s social media, and have grown from admin into running its digital side: automating the front desk, replacing the old online booking with pay-at-booking on Cliniko and Stripe, and building a central hub the whole team works from. I work with the owner, reception and the therapists.",
       "brief": "Reception and the clinic’s social media, and grew from admin into running its digital side.",
       "highlights": [
-        "Built a clinic operations platform with AI coding tools (Next.js, Stripe Connect, Cliniko, Twilio): booking, payments, waitlist, KPIs and team tools; 103 API routes, 594 tests; live since October 2026.",
+        "Built a clinic operations platform with AI coding tools (Next.js, Stripe Connect, Cliniko, Twilio): booking, payments, waitlist, KPIs and team tools; 116 API routes, 675 tests; live since October 2026.",
+        "Moved my standalone rent-statement tool into the Hub, with the calculation checked against the previous month’s statements to the cent, and shipped new features switched off, then on in stages.",
         {
           "text": "Moved payment from the end of the appointment to booking time, taking advance payment from 0% to 14.5% in the first 10 days.",
           "approval": "bodymedMetrics",
@@ -303,7 +304,7 @@
       "tagline": "Monthly rent statements for self-employed therapists.",
       "description": "Works out each self-employed therapist’s monthly rent across different deals (percentage, fixed, capacity tiers, hybrid, weekend rates, caps, minimums, equipment fees) from booking exports, and produces a PDF statement for each.",
       "outcome": "Works out each self-employed therapist’s monthly rent across different deals (percentage, fixed, capacity tiers, hybrid, weekend rates, caps, minimums, equipment fees) from booking exports, and produces a PDF statement for each.",
-      "fact": "A separate tool, built July to October 2026. The real one is private; the demo runs as a fictional clinic, with PDF statements and 122 tests.",
+      "fact": "A separate tool, built July to October 2026. Its calculation now runs inside the BodyMed Hub as rent statements. The real one is private; the demo runs as a fictional clinic, with PDF statements and 122 tests.",
       "stack": [
         "HTML",
         "CSS",

@@ -151,10 +151,12 @@ if (want('hub')) {
     const phone = suffix !== '';
     // `role`: who the dashboard is signed in as, with the demo's own "Viewing
     // as" switch (a session cookie): owner, admin (reception) or therapist.
-    const fresh = async (role = 'owner') => {
+    const fresh = async (role = 'owner', wide = false) => {
+      // `wide`: desktop only, a 1600 × 1000 window at 1.5× (the same 2400 × 1500 picture), for tables that clip at 1200.
+      const [w, h, scale] = wide && !phone ? [1600, 1000, 1.5] : size;
       const context = await browser.newContext({
-        viewport: { width: size[0], height: size[1] },
-        deviceScaleFactor: size[2],
+        viewport: { width: w, height: h },
+        deviceScaleFactor: scale,
         isMobile: phone,
         hasTouch: phone,
         colorScheme: 'light',
@@ -182,7 +184,7 @@ if (want('hub')) {
       const page = await fresh();
       await page.goto(`${DEMO}/dashboard/bookings`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(1200);
-      await bring(page, /^08:00/, 32);
+      await bring(page, /^\d\d:\d\d/, 32);
       await shot(page, 'bookings');
     }
     // A phone booking for a made-up caller, at the step where reception sends a pay link.
@@ -236,18 +238,25 @@ if (want('hub')) {
     // study's hero; reception's Front desk is a tour stop), call messages as
     // reception sees them, and three areas, each shown on a phone from the
     // first thing in the page.
-    for (const [name, role, path, first] of [
+    for (const [name, role, path, first, deskOffset] of [
       ['home', 'owner', '', /^Good (morning|afternoon|evening)/],
       ['frontdesk', 'admin', '', /^Good (morning|afternoon|evening)/],
       ['messages', 'admin', '/messages', /^Messages the answering service/],
       ['kpis', 'owner', '/kpis', null],
       ['appointments', 'owner', '/appointments', null],
       ['help', 'owner', '/help', null],
+      // December's features. Rent and Weekly start at the page's own content,
+      // below the demo's tip; the other two start at the top.
+      ['rent', 'owner', '/rent', /^Each therapist’s monthly statement|^Each therapist's monthly statement/, 16],
+      ['weekly', 'owner', '/weekly', /^The clinic's top 10 numbers|^The clinic’s top 10 numbers/, 16],
+      ['stock', 'owner', '/stock', null],
+      ['whatsnew', 'owner', '/whats-new', /^New features arrive here first/],
     ]) {
-      const page = await fresh(role);
+      const page = await fresh(role, name === 'rent' || name === 'weekly');
       await page.goto(`${DEMO}/dashboard${path}`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(1500);
       if (phone && first) await bring(page, first, 16);
+      else if (!phone && first && deskOffset !== undefined) await bring(page, first, deskOffset);
       await shot(page, name);
     }
   }

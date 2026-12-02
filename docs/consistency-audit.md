@@ -21,7 +21,7 @@ The launch check now guards the names and figures that drifted before: "clinic p
 
 | Fact | Value | Where it appears |
 | --- | --- | --- |
-| BodyMed Hub tests | 594 (571 unit tests and 23 end-to-end scripts, recounted 24 Nov 2026) | Home band, Hub hero, Experience, CV, LinkedIn |
+| BodyMed Hub tests | 675 (650 unit tests and 25 end-to-end scripts, recounted 2 Dec 2026) | Home band, Hub hero, Experience, CV, LinkedIn |
 | BodyMed Hub API routes / scheduled jobs | 103 / 11 | Home band, Hub hero, Experience, CV; the diagram lists 11 jobs |
 | Email triage tests | 37 | Home, triage case study, CV |
 | Clinic chatbot tests | 35 | Home |

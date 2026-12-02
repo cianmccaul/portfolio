@@ -4,11 +4,11 @@
   "approvalTodo": "This case study names BodyMed, so it needs the owner’s written approval before it goes live. It contains no revenue figures and no patient data.",
   "stats": [
     {
-      "value": "594",
+      "value": "675",
       "unit": "tests"
     },
     {
-      "value": "103",
+      "value": "116",
       "unit": "API routes"
     },
     {
@@ -17,8 +17,8 @@
     }
   ],
   "smallStats": [
-    "44 pages",
-    "571 unit tests and 23 end-to-end scripts",
+    "53 pages",
+    "650 unit tests and 25 end-to-end scripts",
     "8 architecture decision records"
   ],
   "replaced": {
@@ -51,6 +51,10 @@
       {
         "before": "A Mailchimp sync that ignored consent",
         "after": "Consent-based newsletter opt-in"
+      },
+      {
+        "before": "PulsePay, my earlier standalone rent tool",
+        "after": "Rent statements inside the Hub"
       }
     ],
     "pending": {
@@ -60,7 +64,7 @@
     }
   },
   "modules": {
-    "lede": "Everything the Hub does, grouped by who it is for. Live means the clinic uses it today; Coming next means it is planned and not built yet.",
+    "lede": "Everything the Hub does, grouped by who it is for. Live means the clinic uses it today; Built means finished and switched off for now, some of it being tried by the owners; Coming next means it is planned and not built yet.",
     "groups": [
       {
         "name": "Patients",
@@ -89,6 +93,11 @@
             "name": "Newsletter opt-in",
             "status": "live",
             "line": "Consent-based."
+          },
+          {
+            "name": "Returning patients book without paying",
+            "status": "built",
+            "line": "Switched on per therapist. Off for everyone for now."
           }
         ]
       },
@@ -129,6 +138,11 @@
             "name": "Emergency switch",
             "status": "live",
             "line": "Sends booking back to Cliniko if it is ever needed."
+          },
+          {
+            "name": "Stock shop",
+            "status": "built",
+            "line": "Clinic supplies in one place. Switched off while the owners try it."
           }
         ]
       },
@@ -149,6 +163,11 @@
             "name": "Payment reconciliation",
             "status": "live",
             "line": "Checked every morning at 06:00."
+          },
+          {
+            "name": "Rent statements",
+            "status": "live",
+            "line": "Each self-employed therapist’s monthly statement, worked out from the diary and checked before it is sent. It replaced PulsePay, my earlier standalone tool: the calculation was ported and checked against the previous month’s statements, to the cent."
           },
           {
             "name": "PDF invoices and credit notes",
@@ -189,6 +208,11 @@
             "name": "Team",
             "status": "next",
             "line": "Who’s in today, each person’s tasks and hours, and time off, on one page."
+          },
+          {
+            "name": "Feature switches and What’s new",
+            "status": "live",
+            "line": "Owners turn each new feature Off, Trying or On, and read what changed."
           }
         ]
       },
@@ -204,6 +228,11 @@
             "name": "Therapist stats",
             "status": "live",
             "line": "The month so far, for each therapist."
+          },
+          {
+            "name": "Weekly numbers",
+            "status": "built",
+            "line": "The clinic’s weekly numbers against the owners’ targets. Switched off while the clinic tries it."
           },
           {
             "name": "Marketing",
@@ -261,6 +290,12 @@
         "alt": "The demo’s Clinic KPIs page: a paragraph summing up last week for the fictional clinic, above a headline figure with its trend."
       },
       {
+        "image": "hub-weekly.png",
+        "title": "Weekly numbers",
+        "caption": "The clinic’s weekly numbers against the owners’ targets, with months and quarters. Switched off for the clinic while the owners try it. The figures here are invented.",
+        "alt": "The demo’s Weekly numbers page: Weeks, Months and Quarters buttons, and a table of the made-up clinic’s weekly numbers, each coloured against its target."
+      },
+      {
         "image": "hub-appointments.png",
         "title": "Appointments, and rebook or refund",
         "caption": "Find any patient and move or cancel their appointments. Anyone who paid but lost their time is listed here, with Book a time and Refund beside them.",
@@ -271,6 +306,24 @@
         "title": "Help centre",
         "caption": "Guides for owners, reception, staff and patients. Every guide has the steps, and most have pictures with the button to press circled.",
         "alt": "The demo’s Guides page, with guides grouped for owners and for reception."
+      },
+      {
+        "image": "hub-rent.png",
+        "title": "Rent statements",
+        "caption": "Each self-employed therapist’s statement for the month, worked out from the diary. Check it, then press Send: nothing goes out automatically, and a sent statement is frozen.",
+        "alt": "The demo’s Rent statements page for a fictional clinic: a month’s table of made-up therapists with their rent model, patients, billed, rent due and status, and Preview, Edit, Download and Send buttons."
+      },
+      {
+        "image": "hub-stock.png",
+        "title": "Stock shop",
+        "caption": "Clinic supplies in one place. Tap Running low or We’re out, log deliveries, count the cupboard from a phone. Switched off while it is tried.",
+        "alt": "The demo’s Stock shop page: tabs for Shop, Due soon, Count and Basket, category filters, and made-up supplies with Running low and We’re out counts."
+      },
+      {
+        "image": "hub-whatsnew.png",
+        "title": "What’s new, and the switches",
+        "caption": "Where new features arrive. Owners turn each one Off, Trying or On, and see what it is for and what it changes.",
+        "alt": "The demo’s What’s new page: cards for the Stock shop and Weekly numbers, each marked Trying, with an Off, Trying or On switch and an Open it button."
       }
     ]
   },
@@ -429,11 +482,23 @@
       {
         "date": "2026-11-17",
         "label": "HQ. One dashboard for every role. Owners, reception and therapists each get their own home and a sidebar built from what they’re allowed to open."
+      },
+      {
+        "date": "2026-11-24",
+        "label": "Rent statements move into the Hub"
+      },
+      {
+        "date": "2026-11-27",
+        "label": "Feature switches and What’s new; Weekly numbers"
+      },
+      {
+        "date": "2026-12-01",
+        "label": "Stock shop; return patients book without paying"
       }
     ]
   },
   "dives": {
-    "lede": "Five problems where the obvious answer was wrong, or not available.",
+    "lede": "Six problems where the obvious answer was wrong, not available, or too risky.",
     "items": [
       {
         "id": "paying-therapists",
@@ -552,6 +617,41 @@
         "problem": "Owners, reception and therapists need different pages. A sidebar written by hand for each role drifts: a link turns up for a page that then refuses, or a page someone needs has no link.",
         "chose": "The sidebar is generated from each person’s permissions, so nobody sees a link they can’t use. Hiding a link is never the security: every page and every route checks the permission again on the server. A unit test fails if a sidebar link and its page’s permission ever disagree, and an end-to-end script signs in as every role at phone and desktop sizes.",
         "tradeoff": "Each page names its permission twice, once for the sidebar and once for the page’s own check, and the test is what keeps the two in step."
+      },
+      {
+        "id": "shipping-dark",
+        "title": "Shipping dark: every new feature behind a switch",
+        "problem": "The clinic works from the Hub every day, so a half-finished feature can’t be allowed to reach reception or a therapist. But waiting to merge until a feature is finished means long-lived branches and a big, risky release at the end.",
+        "options": [
+          "Merge only when finished",
+          "Release to everyone and fix quickly",
+          "Merge switched off, then turn it on in stages"
+        ],
+        "chosen": "Merge switched off, then turn it on in stages",
+        "chose": "New features merge to production switched off. Owners turn one to Trying, which only owners can see, and then On, which every role sees with its own view. While a feature is off, its pages and its APIs answer 404, so nothing half-built leaks, and every switch is audited. Rent statements were checked against the previous month’s real statements before going live.",
+        "tradeoff": "Every feature carries a switch, a 404 path and a test for each state, and a feature that stays off for weeks is still code to keep working.",
+        "rules": [
+          {
+            "term": "Off",
+            "value": "Nobody sees it. Its pages and APIs answer 404."
+          },
+          {
+            "term": "Trying",
+            "value": "Owners only, so they can use it for real before anyone else."
+          },
+          {
+            "term": "On",
+            "value": "Every role it is for, each with its own view."
+          },
+          {
+            "term": "Audit",
+            "value": "Every switch change is recorded."
+          },
+          {
+            "term": "Before going live",
+            "value": "Rent statements were checked against the previous month’s real statements."
+          }
+        ]
       }
     ]
   },
