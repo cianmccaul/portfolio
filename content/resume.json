@@ -32,7 +32,7 @@
     "buildNote": "I build with AI coding tools. I own the product decisions, the architecture, reviewing and testing every change, and running it in production."
   },
   "approvals": {
-    "bodymedMetrics": false,
+    "bodymedMetrics": true,
     "awardsPhoto": false
   },
   "logistics": {
@@ -64,10 +64,10 @@
       "status": "ready",
       "approval": "bodymedMetrics",
       "lead": true,
-      "value": "14.5",
+      "value": "31",
       "unit": "%",
-      "label": "of BodyMed appointments paid in advance in the first 10 days, up from 0%",
-      "note": "First 10 days after launch against a matched window before it."
+      "label": "of BodyMed appointments now paid at booking, where before every one was paid at or after the visit",
+      "note": "Appointments from 9 November to 4 December 2026 (137 of 439); 27% since launch on 30 October. Measured from Cliniko on 4 December 2026."
     },
     {
       "id": "online-share",
@@ -93,7 +93,7 @@
         "Built a clinic operations platform with AI coding tools (Next.js, Stripe Connect, Cliniko, Twilio): booking, payments, waitlist, KPIs and team tools; 116 API routes, 675 tests; live since October 2026.",
         "Moved my standalone rent-statement tool into the Hub, with the calculation checked against the previous month’s statements to the cent, and shipped new features switched off, then on in stages.",
         {
-          "text": "Moved payment from the end of the appointment to booking time, taking advance payment from 0% to 14.5% in the first 10 days.",
+          "text": "Moved payment from the end of the appointment to booking time: about 1 in 3 appointments are now paid when booked (31%, five weeks after launch).",
           "approval": "bodymedMetrics",
           "cv": false
         },
@@ -209,18 +209,18 @@
       "tagline": "The system a physiotherapy clinic runs on: booking, payments, waitlist, insight and team, in one Hub.",
       "description": "The clinic already took bookings online through Jane, but nobody paid until the end of the appointment. Late cancellations and no-shows cost therapists money, and reception tracked payments by hand. I replaced it with one system on top of the clinic’s diary (Cliniko) and payments (Stripe): patients pay when they book, reception handles refunds, fees and phone bookings from one dashboard, and each therapist is paid straight into their own Stripe account.",
       "outcome": {
-        "text": "In its first 10 days, appointments paid in advance rose from 0% to 14.5%.",
+        "text": "About 1 in 3 appointments are now paid at booking, and 156 online bookings came through the Hub in its first five weeks.",
         "approval": "bodymedMetrics"
       },
       "fact": "Live at book.bodymed.ie since 30 October 2026, taking real bookings and payments every day.",
       "highlights": [
         {
-          "text": "Built a pay-at-booking system on Cliniko and Stripe for a physiotherapy clinic; in its first 10 days, appointments paid in advance rose from 0% to 14.5%.",
+          "text": "Built a pay-at-booking system on Cliniko and Stripe for a physiotherapy clinic; 31% of appointments are now paid at booking.",
           "approval": "bodymedMetrics",
           "fallback": "Built a pay-at-booking system on Cliniko and Stripe for a physiotherapy clinic, live since 30 October 2026."
         },
         {
-          "text": "Moved 90% of the clinic’s new online bookings onto the new system within 10 days of launch, with no drop in online booking volume.",
+          "text": "Moved 90% of new online bookings onto the new system within 10 days of launch, with no drop in volume.",
           "approval": "bodymedMetrics"
         },
         "Designed a pay-then-book flow with slot holds, idempotent webhooks and automatic refunds, so a patient is never left paid but not booked, or booked twice.",

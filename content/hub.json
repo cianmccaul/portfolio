@@ -56,12 +56,7 @@
         "before": "PulsePay, my earlier standalone rent tool",
         "after": "Rent statements inside the Hub"
       }
-    ],
-    "pending": {
-      "approval": "bodymedMetrics",
-      "text": "Other tools the Hub was weighed against: a waitlist add-on quoted at €150–200 a month, Vaoucher, HR Locker and ClinicExec.",
-      "todo": "Owner to confirm which subscriptions were dropped once the Hub was live, before any of these names are published."
-    }
+    ]
   },
   "modules": {
     "lede": "Everything the Hub does, grouped by who it is for. Live means the clinic uses it today; Built means finished and switched off for now, some of it being tried by the owners; Coming next means it is planned and not built yet.",
@@ -665,14 +660,16 @@
     ],
     "pending": {
       "approval": "bodymedMetrics",
-      "intro": "In the first 10 days after launch, against a matched window before it:",
+      "intro": "Measured on 4 December 2026, five weeks after launch, from Cliniko and Stripe. Shared with the clinic owner's permission:",
       "lines": [
-        "**Appointments paid in advance went from 0% to 14.5%.** Payment moved from the end of the appointment to booking time.",
-        "**90% of new online bookings (43 of 48) came through the Hub.**",
-        "**Online booking volume held steady**, at 46 before and 48 after."
+        "**About 1 in 3 appointments are now paid at booking** (31% from 9 November to 4 December; 27% since launch). Before the Hub, every appointment was paid at or after the visit, so payment moved to booking time.",
+        "**156 online bookings came through the Hub in its first five weeks.** In the first 10 days, 43 of 48 new online bookings (90%) came through it.",
+        "**Booking volume held steady through the switch-over:** 649 appointments, against 665 in the same weeks of 2025.",
+        "**56% of online bookings are made outside office hours**, in the evenings and at weekends.",
+        "**62 production releases since launch, none failed.**"
       ]
     },
-    "next": "A fuller before and after, including no-shows and late cancellations, follows after about two months of data.",
+    "next": "No-shows and late cancellations need a fair before-and-after; that follows in January, with more weeks of data.",
     "todo": "A short quote from the clinic owner or reception, with name and role, used with permission."
   },
   "reflection": [

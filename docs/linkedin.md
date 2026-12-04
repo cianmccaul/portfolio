@@ -40,7 +40,7 @@ LinkedIn: **Add profile section → Core → Add position**. Where one company h
 
 ```text
 • Built a clinic operations platform with AI coding tools (Next.js, Stripe Connect, Cliniko, Twilio): booking, payments, waitlist, KPIs and team tools; 116 API routes, 675 tests; live since October 2026.
-• [Pending approval: hidden on the site until the owner signs off. Leave it off LinkedIn until then.] Moved payment from the end of the appointment to booking time, taking advance payment from 0% to 14.5% in the first 10 days.
+• Moved payment from the end of the appointment to booking time: about 1 in 3 appointments are now paid when booked (31%, five weeks after launch), and 156 online bookings came through the new system in its first five weeks.
 • Therapists found the first version of the live patient booking site too complicated, so I rebuilt treatment and practitioner selection as simple dropdowns based on their feedback; the dropdown version went live on 12 November 2026. I learned that the people who use a system every day know the job better than I do.
 • Built PulsePay, a separate tool that works out each self-employed therapist’s monthly rent from booking exports and produces a PDF statement for each.
 ```

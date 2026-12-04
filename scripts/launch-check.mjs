@@ -34,7 +34,7 @@ const site = /site:\s*'([^']+)'/.exec(read('astro.config.mjs'))[1].replace(/\/$/
 
 // What each approval switch holds back, for the warnings at the end.
 const APPROVAL_NOTES = {
-  bodymedMetrics: 'The BodyMed launch figures (14.5%, 90%) are left out of the site and the CV.',
+  bodymedMetrics: 'The BodyMed launch figures (31% paid at booking, 90% in the first 10 days) are left out of the site and the CV.',
   awardsPhoto: 'The BodyMed team photo from the 2026 Irish Healthcare Centre Awards is not built.',
 };
 // Photos that must not be in the build while their switch is off.
