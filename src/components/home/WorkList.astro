@@ -20,6 +20,9 @@ import { hub } from '../../lib/hub';
 
 const suite = resume.suites.find((s) => s.id === 'clinic')!;
 const companions = resume.projects.filter((p) => p.suite === 'clinic' && p.slug !== hub.slug);
+// Featured personal projects that aren't part of the clinic suite, in resume order (Jarvis has its own layout below).
+const standalone = resume.projects.filter((p) => p.featured && !p.suite && p.slug !== hub.slug && p.slug !== 'jarvis');
+const items = [...companions, ...standalone];
 const jarvis = project('jarvis');
 const tags = (stack: string[]) => stack.slice(0, 3).join(' · ');
 const text = (line: Line | undefined) => (typeof line === 'string' ? line : line?.text);
@@ -29,7 +32,7 @@ const jarvisShot = image(jarvis.image);
 
 <div class="mx-auto max-w-page px-gutter">
   {
-    companions.map((item, i) => {
+    items.map((item, i) => {
       const src = image(item.image);
       const outcome = text(item.outcome);
       const wide = !!src && src.width / src.height > 1.7;
@@ -51,10 +54,10 @@ const jarvisShot = image(jarvis.image);
             />
           )}
           <div>
-            <p class="text-small font-medium text-muted">{suite.name}</p>
+            {item.suite && <p class="text-small font-medium text-muted">{suite.name}</p>}
             <h3
               id={`work-${item.slug}`}
-              class="title mt-8"
+              class:list={['title', item.suite && 'mt-8']}
               style={item.caseStudy ? `view-transition-name: title-${item.slug}` : undefined}
             >
               {item.name}

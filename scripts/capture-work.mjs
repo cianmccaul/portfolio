@@ -5,7 +5,7 @@
 //   node scripts/capture-work.mjs                 everything
 //   node scripts/capture-work.mjs hub pulsepay    only the named groups
 //   node scripts/capture-work.mjs --mobile more   only the phone captures
-//   (groups: triage, chatbot, more, hub, pulsepay)
+//   (groups: triage, chatbot, more, hub, pulsepay, shelf, lobby)
 //
 // The chatbot, PulsePay, More projects and Hub groups are also taken on a
 // phone (390 × 520 at 3×) and saved as NAME-mobile.png, which the site shows
@@ -269,6 +269,31 @@ if (want('pulsepay')) {
     await page.goto('https://cian-pulsepay-demo.vercel.app', { waitUntil: 'networkidle' });
     await page.waitForTimeout(1500);
     await page.screenshot({ path: `${out}pulsepay${suffix}.png` });
+  }
+}
+
+// Shelf: the kinesiology tape item page (forecast figures), with the hint card closed.
+if (want('shelf')) {
+  const sharp = (await import('sharp')).default;
+  for (const [suffix, ...size] of sizes([1280, 800, 2])) {
+    const page = await open(...size);
+    await page.goto('https://shelf-stock.vercel.app/app/item/kt-tape-5', { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: /close|dismiss|hide/i }).first().click().catch(() => {});
+    await page.waitForTimeout(1500);
+    const shot = sharp(await page.screenshot());
+    await (suffix ? shot : shot.resize(1920, 1200)).png({ compressionLevel: 9 }).toFile(`${out}shelf${suffix}.png`);
+  }
+}
+
+// Lobby: the landing page, with the TV preview playing.
+if (want('lobby')) {
+  const sharp = (await import('sharp')).default;
+  for (const [suffix, ...size] of sizes([1280, 800, 2])) {
+    const page = await open(...size);
+    await page.goto('https://lobby-cianmccaul.vercel.app', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(3000);
+    const shot = sharp(await page.screenshot());
+    await (suffix ? shot : shot.resize(1920, 1200)).png({ compressionLevel: 9 }).toFile(`${out}lobby${suffix}.png`);
   }
 }
 

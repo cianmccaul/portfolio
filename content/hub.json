@@ -138,6 +138,11 @@
             "name": "Stock shop",
             "status": "built",
             "line": "Clinic supplies in one place. Switched off while the owners try it."
+          },
+          {
+            "name": "Reception TV",
+            "status": "built",
+            "line": "A slideshow for the waiting-room TV with background radio, controlled from a phone and kept running offline. Being tried by the owners."
           }
         ]
       },

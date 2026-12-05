@@ -120,6 +120,10 @@ LinkedIn: **Add profile section → Recommended → Add featured → Add a link*
    A prototype that sorts a clinic inbox, drafts replies and learns from staff edits.
 1. **Jarvis site monitor: case study**: https://cianmccaul.vercel.app/work/jarvis/  
    Explains outages in plain English and proposes guarded fixes.
+1. **Shelf: live demo**: https://shelf-stock.vercel.app  
+   Stock for physio clinics that predicts when it runs out and orders it in.
+1. **Lobby: live demo**: https://lobby-cianmccaul.vercel.app  
+   A waiting-room TV you control from your phone.
 1. **CV (PDF, one page)**: https://cianmccaul.vercel.app/Cian-McCaul-CV.pdf  
    Generated from the same data as the site.
 

@@ -317,6 +317,58 @@
       "imageMat": true
     },
     {
+      "slug": "shelf",
+      "name": "Shelf",
+      "featured": true,
+      "caseStudy": false,
+      "tagline": "Stock for physio clinics that predicts when it runs out and orders it in.",
+      "description": "Shelf learns how fast a clinic uses each supply, predicts the day it runs out, works out when to reorder and how much, and drafts the orders itself: small ones are approved and paid automatically under the owner’s rules, bigger ones wait for one tap. It grew out of a stock shop I built for a real clinic.",
+      "outcome": "Press “Run a month” and watch a fictional clinic’s February go by: stock drops, forecasts move, orders are drafted, approved, paid and delivered.",
+      "fact": "Forecasts use exponentially weighted usage with a weekly pattern, safety stock at a 95–98% service level and EOQ-style order quantities. 153 unit tests and a full end-to-end run as every role.",
+      "highlights": [
+        "Built a stock planner that forecasts run-out dates and reorder points (95–98% service level) and drafts purchase orders automatically, with approval rules, a budget and a demo checkout."
+      ],
+      "role": "Sole developer",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Vitest",
+        "Playwright"
+      ],
+      "repo": "https://github.com/cianmccaul/shelf-stock",
+      "demo": "https://shelf-stock.vercel.app",
+      "demoNote": "A demo for a fictional clinic, Lindenhall Physio. Payments are simulated: nothing is charged or stored.",
+      "image": "shelf.png",
+      "imageAlt": "Shelf’s item page for kinesiology tape at a fictional clinic: out of stock with 24 rolls arriving, usage up lately, a reorder point of 14 and the next order date.",
+      "imageMat": true
+    },
+    {
+      "slug": "lobby",
+      "name": "Lobby",
+      "featured": true,
+      "caseStudy": false,
+      "tagline": "A waiting-room TV you control from your phone.",
+      "description": "Lobby runs a slideshow on the waiting-room TV: a welcome with the time and weather, the next free appointments with a booking QR, reviews and pictures, with quiet background radio. Scan the code on the TV and your phone becomes the remote. It grew out of a reception TV I built for a real clinic.",
+      "outcome": "Open the TV on a laptop, scan its code with your phone and press Next: the TV follows in under a second.",
+      "fact": "The TV only ever downloads whitelisted fields, enforced by a test. A service worker keeps it running with no Wi-Fi, and the remote checks fast only while someone is using it.",
+      "highlights": [
+        "Built a phone-controlled waiting-room TV with near-instant remote control across devices, offline playback and background radio."
+      ],
+      "role": "Sole developer",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Upstash Redis",
+        "Playwright"
+      ],
+      "repo": "https://github.com/cianmccaul/lobby-tv",
+      "demo": "https://lobby-cianmccaul.vercel.app",
+      "demoNote": "A demo for a fictional practice, Brightside Dental. Each visitor gets their own TV.",
+      "image": "lobby.png",
+      "imageAlt": "Lobby’s landing page: “Lobby puts your practice on the waiting-room TV, and the remote in your pocket”, beside a TV showing a welcome slide for a fictional dental practice with the time.",
+      "imageMat": true
+    },
+    {
       "slug": "jarvis",
       "name": "Jarvis site monitor",
       "featured": true,
